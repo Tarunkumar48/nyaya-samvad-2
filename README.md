@@ -99,6 +99,8 @@ public case-status lookup by CNR (no party names), cause list by date with CSV e
 legal-aid requests and advocate assignment, calendar (.ics) export of hearing dates, hearing-clash warning for
 advocates, audit log CSV export.
 
+
+[![Architecture diagram of tarunkumar48/nyaya-samvad-2](https://gitdiagram.com/tarunkumar48/nyaya-samvad-2/diagram.png)](https://gitdiagram.com/tarunkumar48/nyaya-samvad-2?utm_source=readme&utm_medium=picture)
 ## Run locally (demo mode, no AWS)
 
 ```bash
