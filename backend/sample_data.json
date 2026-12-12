@@ -1,0 +1,824 @@
+{
+ "_note": "SAMPLE DATA - fictional parties and cases for demonstration only. Day numbers are relative to the day the data is loaded (0 = today). Text tokens like {d:+3} become a date.",
+ "users": [
+  {
+   "id": "judge1",
+   "name": "Presiding Officer, Court Hall 3",
+   "role": "Judge"
+  },
+  {
+   "id": "adv_menon",
+   "name": "Adv. K. Menon",
+   "role": "Advocate"
+  },
+  {
+   "id": "adv_iyer",
+   "name": "Adv. S. Iyer",
+   "role": "Advocate"
+  },
+  {
+   "id": "asha",
+   "name": "Asha Rao",
+   "role": "Litigant"
+  },
+  {
+   "id": "vikram",
+   "name": "Vikram Das",
+   "role": "Litigant"
+  },
+  {
+   "id": "meera",
+   "name": "Meera Nair",
+   "role": "Litigant"
+  },
+  {
+   "id": "rahul",
+   "name": "Rahul Nair",
+   "role": "Litigant"
+  },
+  {
+   "id": "registry1",
+   "name": "Registry Officer, Filing Section",
+   "role": "Registry"
+  }
+ ],
+ "cases": [
+  {
+   "cnr": "KABN010004212026",
+   "title": "O.S. No. 421/2026",
+   "caseType": "Original Suit",
+   "court": "Principal Court, Sample District",
+   "filedOn": -120,
+   "stage": 10,
+   "nextHearing": 3,
+   "adjournments": 1,
+   "parties": [
+    {
+     "side": "P",
+     "label": "Plaintiff",
+     "name": "Asha Rao"
+    },
+    {
+     "side": "R",
+     "label": "Defendant",
+     "name": "Vikram Das"
+    }
+   ],
+   "members": [
+    {
+     "uid": "judge1",
+     "role": "Judge",
+     "side": "C"
+    },
+    {
+     "uid": "adv_menon",
+     "role": "Advocate",
+     "side": "P"
+    },
+    {
+     "uid": "asha",
+     "role": "Litigant",
+     "side": "P"
+    },
+    {
+     "uid": "adv_iyer",
+     "role": "Advocate",
+     "side": "R"
+    },
+    {
+     "uid": "vikram",
+     "role": "Litigant",
+     "side": "R"
+    }
+   ],
+   "scrutiny": {
+    "status": "Cleared",
+    "defects": []
+   },
+   "service": {
+    "status": "Served",
+    "note": "Summons served on the defendant by registered post."
+   },
+   "events": [
+    {
+     "day": -120,
+     "stage": 3,
+     "text": "Plaint filed with supporting documents, affidavit, vakalatnama and court fee."
+    },
+    {
+     "day": -116,
+     "stage": 4,
+     "text": "Registry scrutiny completed. No defects. Case registered."
+    },
+    {
+     "day": -110,
+     "stage": 5,
+     "text": "First hearing. Notice issued to the defendant."
+    },
+    {
+     "day": -95,
+     "stage": 6,
+     "text": "Summons served on the defendant by registered post."
+    },
+    {
+     "day": -80,
+     "stage": 7,
+     "text": "Defendant appeared through advocate."
+    },
+    {
+     "day": -60,
+     "stage": 8,
+     "text": "Written statement filed by the defendant."
+    },
+    {
+     "day": -40,
+     "stage": 9,
+     "text": "Issues framed by the Court."
+    },
+    {
+     "day": -20,
+     "stage": 10,
+     "text": "Matter posted for the plaintiff's evidence."
+    },
+    {
+     "day": -6,
+     "stage": 10,
+     "text": "Adjourned at the request of the counsel for the defendant.",
+     "reason": "Adjournment sought by party"
+    }
+   ],
+   "orders": [
+    {
+     "id": "o1",
+     "day": -110,
+     "title": "Order on first hearing",
+     "text": "Plaint presented and registered. Issue summons to the defendant. Plaintiff to take steps for service within seven days. Call on the date fixed by the Registry.",
+     "explanation": "The Court has accepted the case for hearing and directed that the defendant be formally informed through a summons. The plaintiff's advocate must complete the steps for sending the summons within seven days."
+    },
+    {
+     "id": "o2",
+     "day": -40,
+     "title": "Order framing issues",
+     "text": "Issues framed: (1) Whether the plaintiff proves that the defendant borrowed the suit amount? (2) Whether the defendant proves repayment? (3) To what relief? Posted for the plaintiff's evidence.",
+     "explanation": "The Court has written down the questions it must decide. The plaintiff must now prove the claim through documents and witnesses. The defendant will then present evidence on repayment."
+    },
+    {
+     "id": "o3",
+     "day": -6,
+     "title": "Order of adjournment",
+     "text": "At the request of the counsel for the defendant, the matter is adjourned. Plaintiff to file evidence on affidavit before the next date. Call on {d:+3}.",
+     "explanation": ""
+    }
+   ],
+   "notices": [
+    {
+     "id": "n1",
+     "day": -6,
+     "text": "Next date of hearing fixed on {d:+3}. Plaintiff to file evidence on affidavit before that date.",
+     "acks": {
+      "adv_menon": -6,
+      "adv_iyer": -5,
+      "vikram": -4
+     }
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "name": "Plaint.pdf",
+     "docType": "Plaint",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -120
+    },
+    {
+     "id": "d2",
+     "name": "Vakalatnama - Plaintiff.pdf",
+     "docType": "Vakalatnama",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -120
+    },
+    {
+     "id": "d3",
+     "name": "Written statement.pdf",
+     "docType": "Written statement",
+     "visibility": "record",
+     "by": "adv_iyer",
+     "side": "R",
+     "day": -60
+    },
+    {
+     "id": "d4",
+     "name": "Loan agreement (copy).pdf",
+     "docType": "Agreement",
+     "visibility": "side",
+     "by": "asha",
+     "side": "P",
+     "day": -125
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "side": "P",
+     "title": "Bank statements, January to June 2025",
+     "due": 2,
+     "status": "Requested",
+     "by": "adv_menon"
+    },
+    {
+     "id": "r2",
+     "side": "P",
+     "title": "Witness details (name, address, phone)",
+     "due": 1,
+     "status": "Submitted",
+     "by": "adv_menon"
+    },
+    {
+     "id": "r3",
+     "side": "P",
+     "title": "Identity proof (copy)",
+     "due": -100,
+     "status": "Verified",
+     "by": "adv_menon"
+    }
+   ],
+   "messages": [
+    {
+     "side": "P",
+     "from": "adv_menon",
+     "day": -6,
+     "text": "The matter was adjourned today at the defendant's request. The next date is {d:+3}. Please share the bank statements before then."
+    },
+    {
+     "side": "P",
+     "from": "asha",
+     "day": -5,
+     "text": "Noted. I will upload the bank statements this week."
+    },
+    {
+     "side": "R",
+     "from": "adv_iyer",
+     "day": -6,
+     "text": "The adjournment was granted. We should finalise the list of defence witnesses."
+    }
+   ],
+   "issues": [
+    "Whether the plaintiff proves that the defendant borrowed the suit amount?",
+    "Whether the defendant proves repayment?",
+    "To what relief?"
+   ],
+   "witnesses": [
+    {
+     "id": "w1",
+     "side": "P",
+     "name": "Asha Rao (PW1)",
+     "kind": "Witness",
+     "status": "Listed"
+    },
+    {
+     "id": "w2",
+     "side": "P",
+     "name": "Branch manager, sample bank (PW2)",
+     "kind": "Witness",
+     "status": "Listed"
+    },
+    {
+     "id": "w3",
+     "side": "R",
+     "name": "Vikram Das (DW1)",
+     "kind": "Witness",
+     "status": "Listed"
+    }
+   ]
+  },
+  {
+   "cnr": "KABN010001182026",
+   "title": "O.P. No. 118/2026",
+   "caseType": "Original Petition",
+   "court": "Principal Court, Sample District",
+   "filedOn": -45,
+   "stage": 6,
+   "nextHearing": 9,
+   "adjournments": 2,
+   "parties": [
+    {
+     "side": "P",
+     "label": "Petitioner",
+     "name": "Meera Nair"
+    },
+    {
+     "side": "R",
+     "label": "Respondent",
+     "name": "Rahul Nair"
+    }
+   ],
+   "members": [
+    {
+     "uid": "judge1",
+     "role": "Judge",
+     "side": "C"
+    },
+    {
+     "uid": "adv_menon",
+     "role": "Advocate",
+     "side": "P"
+    },
+    {
+     "uid": "meera",
+     "role": "Litigant",
+     "side": "P"
+    },
+    {
+     "uid": "rahul",
+     "role": "Litigant",
+     "side": "R"
+    }
+   ],
+   "scrutiny": {
+    "status": "Cleared",
+    "defects": []
+   },
+   "service": {
+    "status": "Not served",
+    "note": "Summons returned unserved. Fresh summons ordered."
+   },
+   "events": [
+    {
+     "day": -45,
+     "stage": 3,
+     "text": "Petition filed with affidavit, vakalatnama and court fee."
+    },
+    {
+     "day": -42,
+     "stage": 4,
+     "text": "Registry scrutiny completed. Case registered."
+    },
+    {
+     "day": -35,
+     "stage": 5,
+     "text": "First hearing. Notice issued to the respondent."
+    },
+    {
+     "day": -20,
+     "stage": 6,
+     "text": "Summons returned unserved. Fresh summons ordered.",
+     "reason": "Non-service of summons"
+    },
+    {
+     "day": -8,
+     "stage": 6,
+     "text": "Respondent's address not yet confirmed. Adjourned.",
+     "reason": "Non-service of summons"
+    }
+   ],
+   "orders": [
+    {
+     "id": "o1",
+     "day": -35,
+     "title": "Order on first hearing",
+     "text": "Petition registered. Issue notice to the respondent. Petitioner to take steps for service.",
+     "explanation": "The Court has accepted the petition and directed that the respondent be informed. The petitioner's advocate must arrange for the notice to be sent."
+    },
+    {
+     "id": "o2",
+     "day": -8,
+     "title": "Order on service",
+     "text": "Summons returned unserved. Issue fresh summons to the respondent by registered post and by electronic means where permitted. Petitioner to furnish the current address. Call on {d:+9}.",
+     "explanation": "The respondent has not yet received the summons. The Court has ordered it to be sent again, including electronically where permitted. The petitioner must provide the respondent's current address."
+    }
+   ],
+   "notices": [
+    {
+     "id": "n1",
+     "day": -8,
+     "text": "Next date of hearing fixed on {d:+9}. Petitioner to furnish the respondent's current address.",
+     "acks": {
+      "adv_menon": -8,
+      "meera": -7
+     }
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "name": "Petition.pdf",
+     "docType": "Petition",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -45
+    },
+    {
+     "id": "d2",
+     "name": "Affidavit.pdf",
+     "docType": "Affidavit",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -45
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "side": "P",
+     "title": "Current address proof of the respondent",
+     "due": -1,
+     "status": "Requested",
+     "by": "adv_menon"
+    },
+    {
+     "id": "r2",
+     "side": "P",
+     "title": "Photographs (as discussed)",
+     "due": 5,
+     "status": "Requested",
+     "by": "adv_menon"
+    }
+   ],
+   "messages": [
+    {
+     "side": "P",
+     "from": "adv_menon",
+     "day": -8,
+     "text": "The summons was returned unserved. Please confirm the respondent's current address and any email address or phone number."
+    },
+    {
+     "side": "P",
+     "from": "meera",
+     "day": -7,
+     "text": "I am checking the new address and will share it shortly."
+    }
+   ]
+  },
+  {
+   "cnr": "KABN010000762026",
+   "title": "E.P. No. 76/2026",
+   "caseType": "Execution Petition",
+   "court": "Principal Court, Sample District",
+   "filedOn": -30,
+   "stage": 17,
+   "nextHearing": 16,
+   "adjournments": 0,
+   "parties": [
+    {
+     "side": "P",
+     "label": "Decree holder",
+     "name": "Asha Rao"
+    },
+    {
+     "side": "R",
+     "label": "Judgment debtor",
+     "name": "Suresh Kumar"
+    }
+   ],
+   "members": [
+    {
+     "uid": "judge1",
+     "role": "Judge",
+     "side": "C"
+    },
+    {
+     "uid": "adv_menon",
+     "role": "Advocate",
+     "side": "P"
+    },
+    {
+     "uid": "asha",
+     "role": "Litigant",
+     "side": "P"
+    }
+   ],
+   "scrutiny": {
+    "status": "Cleared",
+    "defects": []
+   },
+   "service": {
+    "status": "Served",
+    "note": "Notice served on the judgment debtor."
+   },
+   "events": [
+    {
+     "day": -30,
+     "stage": 17,
+     "text": "Execution petition filed for enforcement of the decree."
+    },
+    {
+     "day": -12,
+     "stage": 17,
+     "text": "Notice to the judgment debtor served."
+    }
+   ],
+   "orders": [
+    {
+     "id": "o1",
+     "day": -12,
+     "title": "Order on execution petition",
+     "text": "Notice served. Judgment debtor to file objections, if any, before the next date. Call on {d:+16}.",
+     "explanation": "The person who must pay under the decree has been informed and may raise objections before the next date."
+    }
+   ],
+   "notices": [
+    {
+     "id": "n1",
+     "day": -12,
+     "text": "Next date of hearing fixed on {d:+16}.",
+     "acks": {
+      "adv_menon": -12,
+      "asha": -11
+     }
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "name": "Execution petition.pdf",
+     "docType": "Petition",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -30
+    },
+    {
+     "id": "d2",
+     "name": "Certified copy of decree.pdf",
+     "docType": "Decree",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -30
+    }
+   ],
+   "requests": [],
+   "messages": [],
+   "linkedCnr": "KABN010002122025"
+  },
+  {
+   "cnr": "KABN010009312026",
+   "title": "O.S. Filing No. 931/2026",
+   "caseType": "Original Suit (at filing)",
+   "court": "Principal Court, Sample District",
+   "filedOn": -3,
+   "stage": 4,
+   "nextHearing": null,
+   "adjournments": 0,
+   "parties": [
+    {
+     "side": "P",
+     "label": "Plaintiff",
+     "name": "Vikram Das"
+    },
+    {
+     "side": "R",
+     "label": "Defendant",
+     "name": "Lakshmi Traders"
+    }
+   ],
+   "members": [
+    {
+     "uid": "adv_iyer",
+     "role": "Advocate",
+     "side": "P"
+    },
+    {
+     "uid": "vikram",
+     "role": "Litigant",
+     "side": "P"
+    }
+   ],
+   "scrutiny": {
+    "status": "Defects noted",
+    "defects": [
+     "Deficit court fee",
+     "Index of documents not enclosed"
+    ]
+   },
+   "service": {
+    "status": "Not applicable",
+    "note": ""
+   },
+   "events": [
+    {
+     "day": -3,
+     "stage": 3,
+     "text": "Plaint filed."
+    },
+    {
+     "day": -1,
+     "stage": 4,
+     "text": "Registry scrutiny: defects noted. To be cured before listing."
+    }
+   ],
+   "orders": [],
+   "notices": [
+    {
+     "id": "n1",
+     "day": -1,
+     "text": "Filing defects noted: deficit court fee; index of documents not enclosed. Cure the defects to enable listing.",
+     "acks": {
+      "adv_iyer": -1
+     }
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "name": "Plaint.pdf",
+     "docType": "Plaint",
+     "visibility": "record",
+     "by": "adv_iyer",
+     "side": "P",
+     "day": -3
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "side": "P",
+     "title": "Relevant agreements and invoices",
+     "due": 2,
+     "status": "Requested",
+     "by": "adv_iyer"
+    }
+   ],
+   "messages": [
+    {
+     "side": "P",
+     "from": "adv_iyer",
+     "day": -1,
+     "text": "The Registry has noted two filing defects. I will pay the balance court fee and file the index tomorrow."
+    }
+   ]
+  },
+  {
+   "cnr": "KABN010002122025",
+   "title": "O.S. No. 212/2025",
+   "caseType": "Original Suit",
+   "court": "Principal Court, Sample District",
+   "filedOn": -400,
+   "stage": 16,
+   "nextHearing": null,
+   "adjournments": 3,
+   "parties": [
+    {
+     "side": "P",
+     "label": "Plaintiff",
+     "name": "Asha Rao"
+    },
+    {
+     "side": "R",
+     "label": "Defendant",
+     "name": "Suresh Kumar"
+    }
+   ],
+   "members": [
+    {
+     "uid": "judge1",
+     "role": "Judge",
+     "side": "C"
+    },
+    {
+     "uid": "adv_menon",
+     "role": "Advocate",
+     "side": "P"
+    },
+    {
+     "uid": "asha",
+     "role": "Litigant",
+     "side": "P"
+    }
+   ],
+   "scrutiny": {
+    "status": "Cleared",
+    "defects": []
+   },
+   "service": {
+    "status": "Served",
+    "note": "Summons served on the defendant."
+   },
+   "issues": [
+    "Whether the plaintiff proves non-payment of the invoice amount?",
+    "To what relief?"
+   ],
+   "outcome": {
+    "result": "Allowed",
+    "decree": true,
+    "day": -45
+   },
+   "execution": {
+    "cnr": "KABN010000762026",
+    "day": -30
+   },
+   "events": [
+    {
+     "day": -400,
+     "stage": 3,
+     "text": "Plaint filed."
+    },
+    {
+     "day": -330,
+     "stage": 9,
+     "text": "Issues framed (2)."
+    },
+    {
+     "day": -120,
+     "stage": 14,
+     "text": "Final arguments heard."
+    },
+    {
+     "day": -45,
+     "stage": 16,
+     "text": "Judgment delivered: Allowed. Decree drawn."
+    },
+    {
+     "day": -30,
+     "stage": 17,
+     "text": "Execution petition filed (KABN010000762026) to enforce the decree."
+    }
+   ],
+   "orders": [
+    {
+     "id": "J1",
+     "day": -45,
+     "title": "Judgment: Allowed",
+     "kind": "judgment",
+     "text": "The suit is decreed with costs. The defendant shall pay the suit amount with interest at the rate stated in the decree within two months.",
+     "explanation": "The Court decided in favour of the plaintiff. The defendant must pay the amount with interest within two months."
+    },
+    {
+     "id": "D1",
+     "day": -45,
+     "title": "Decree",
+     "kind": "decree",
+     "text": "Decree for the suit amount with interest and costs, payable by the defendant within two months.",
+     "explanation": ""
+    }
+   ],
+   "notices": [
+    {
+     "id": "n1",
+     "day": -45,
+     "text": "Judgment delivered on {d:-45}: Allowed. A decree has been drawn.",
+     "acks": {
+      "adv_menon": -45,
+      "asha": -44
+     }
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "name": "Plaint.pdf",
+     "docType": "Plaint",
+     "visibility": "record",
+     "by": "adv_menon",
+     "side": "P",
+     "day": -400
+    }
+   ],
+   "requests": [],
+   "messages": []
+  }
+ ],
+ "announcements": [
+  {
+   "id": "a1",
+   "day": -1,
+   "category": "Lok Adalat",
+   "title": "Lok Adalat sitting",
+   "body": "A Lok Adalat sitting will be held in the court complex on {d:+18}. Parties who wish to settle pending matters may apply to the District Legal Services Authority."
+  },
+  {
+   "id": "a2",
+   "day": -3,
+   "category": "Court holiday",
+   "title": "Court holiday",
+   "body": "The court will remain closed on {d:+12}. Matters listed on that day will be taken up on the next working day."
+  },
+  {
+   "id": "a3",
+   "day": -5,
+   "category": "Legal aid",
+   "title": "Free legal aid help desk",
+   "body": "Eligible persons may seek free legal aid at the legal services help desk in the court complex on all working days."
+  },
+  {
+   "id": "a4",
+   "day": -8,
+   "category": "Filing guidelines",
+   "title": "Index of documents at filing",
+   "body": "Every filing must enclose an index of documents. Filings without an index will be returned at scrutiny."
+  },
+  {
+   "id": "a5",
+   "day": -10,
+   "category": "Service interruption",
+   "title": "Scheduled system maintenance",
+   "body": "Online services will be unavailable on {d:+4} from 10:00 PM to 11:30 PM for maintenance."
+  }
+ ]
+}

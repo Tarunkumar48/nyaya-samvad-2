@@ -1,0 +1,320 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Nyaya Samvad - unified case communication platform (hackathon prototype).
+  Cognito sign-in with four role groups, HTTP API + Lambda, DynamoDB, private S3 documents,
+  static website on S3 + CloudFront. Deploy in ap-south-1 (Mumbai).
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: ""
+    Description: >
+      Optional. Amazon Bedrock model ID or inference profile ID enabled in your account for
+      plain-language order explanations. Leave empty to switch the feature off.
+  CreateWebsiteHosting:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Set to false if CloudFront is not yet available on a new AWS account (use Amplify Hosting instead).
+
+  EnableTranslate:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Amazon Translate for orders and notices in Indian languages (pay per character; small at prototype scale).
+  SesSender:
+    Type: String
+    Default: ""
+    Description: >
+      Optional. An e-mail address verified in Amazon SES, used as the sender of notice and reminder e-mails.
+      In the SES sandbox, recipients must also be verified. Leave empty for in-app alerts only.
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Website origin allowed to call the API (for example https://dxxxx.cloudfront.net). Use * only for the prototype.
+
+Conditions:
+  HasSes: !Not [!Equals [!Ref SesSender, ""]]
+  HasTranslate: !Equals [!Ref EnableTranslate, "true"]
+  HasModel: !Not [!Equals [!Ref BedrockModelId, ""]]
+  HostSite: !Equals [!Ref CreateWebsiteHosting, "true"]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    Timeout: 20
+    MemorySize: 256
+
+Resources:
+  # ------------------------------------------------------------ identity
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub ${AWS::StackName}-users
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 10
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      Schema:
+        - Name: name
+          AttributeDataType: String
+          Mutable: true
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: web
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      IdTokenValidity: 8
+      AccessTokenValidity: 8
+      TokenValidityUnits:
+        IdToken: hours
+        AccessToken: hours
+
+  JudgeGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: {UserPoolId: !Ref UserPool, GroupName: Judge, Description: Presiding officers}
+  AdvocateGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: {UserPoolId: !Ref UserPool, GroupName: Advocate, Description: Advocates on record}
+  LitigantGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: {UserPoolId: !Ref UserPool, GroupName: Litigant, Description: Parties to cases}
+  RegistryGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: {UserPoolId: !Ref UserPool, GroupName: Registry, Description: Court administration}
+
+  # ------------------------------------------------------------ data
+  CasesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+      SSESpecification: {SSEEnabled: true}
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+
+  DocumentsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration: {Status: Enabled}
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [GET, PUT]
+            AllowedOrigins: ["*"]
+            AllowedHeaders: ["*"]
+            MaxAge: 3000
+
+  # ------------------------------------------------------------ API
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 20
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowHeaders: [authorization, content-type]
+        AllowMethods: [GET, POST, OPTIONS]
+        MaxAge: 600
+      Auth:
+        DefaultAuthorizer: CognitoJwt
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}
+              audience: [!Ref UserPoolClient]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Description: Nyaya Samvad API
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref CasesTable
+          DOCS_BUCKET: !Ref DocumentsBucket
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          USER_POOL_ID: !Ref UserPool
+          TRANSLATE_ENABLED: !Ref EnableTranslate
+          SES_SENDER: !Ref SesSender
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref CasesTable}
+        - S3CrudPolicy: {BucketName: !Ref DocumentsBucket}
+        - Statement:
+            - Effect: Allow
+              Action: [cognito-idp:AdminCreateUser, cognito-idp:AdminAddUserToGroup]
+              Resource: !GetAtt UserPool.Arn
+        - !If
+          - HasTranslate
+          - Statement:
+              - Effect: Allow
+                Action: [translate:TranslateText]
+                Resource: "*"
+          - !Ref AWS::NoValue
+        - !If
+          - HasSes
+          - Statement:
+              - Effect: Allow
+                Action: [ses:SendEmail]
+                Resource: "*"
+          - !Ref AWS::NoValue
+        - !If
+          - HasModel
+          - Statement:
+              - Effect: Allow
+                Action: [bedrock:InvokeModel]
+                Resource: "*"
+          - !Ref AWS::NoValue
+      Events:
+        PublicRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: GET
+            Path: "/public/{proxy+}"
+            Auth: {Authorizer: NONE}
+        GetRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: GET
+            Path: "/{proxy+}"
+        PostRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: "/{proxy+}"
+
+  ReminderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.reminders
+      Description: Daily reminders - hearings tomorrow and overdue documents (08:00 IST)
+      Timeout: 120
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref CasesTable
+          SES_SENDER: !Ref SesSender
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref CasesTable}
+        - !If
+          - HasSes
+          - Statement:
+              - Effect: Allow
+                Action: [ses:SendEmail]
+                Resource: "*"
+          - !Ref AWS::NoValue
+      Events:
+        Daily:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(30 2 * * ? *)
+            Description: 08:00 IST daily reminders
+
+  # ------------------------------------------------------------ website hosting
+  WebsiteBucket:
+    Type: AWS::S3::Bucket
+    Condition: HostSite
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  WebsiteOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Condition: HostSite
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub ${AWS::StackName}-site-oac
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  WebsiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Condition: HostSite
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Nyaya Samvad prototype website
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: site
+            DomainName: !GetAtt WebsiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt WebsiteOAC.Id
+            S3OriginConfig: {OriginAccessIdentity: ""}
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6   # AWS managed: CachingOptimized
+          Compress: true
+          AllowedMethods: [GET, HEAD]
+
+  WebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Condition: HostSite
+    Properties:
+      Bucket: !Ref WebsiteBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub ${WebsiteBucket.Arn}/*
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${WebsiteDistribution}
+
+Outputs:
+  Region:
+    Value: !Ref AWS::Region
+  ApiUrl:
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+  TableName:
+    Value: !Ref CasesTable
+  DocumentsBucketName:
+    Value: !Ref DocumentsBucket
+  WebsiteBucketName:
+    Condition: HostSite
+    Value: !Ref WebsiteBucket
+  WebsiteDistributionId:
+    Condition: HostSite
+    Value: !Ref WebsiteDistribution
+  WebsiteUrl:
+    Condition: HostSite
+    Value: !Sub https://${WebsiteDistribution.DomainName}

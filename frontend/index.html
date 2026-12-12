@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyaya Samvad | Unified Case Communication Platform</title>
+  <meta name="claude:search" content="Prototype website for a unified court case communication platform with role-based dashboards for judges, advocates, litigants and court registry staff. Visitors sign in with sample accounts to track the stages of a case, read orders and notices, exchange confidential advocate-client messages and manage documents. Formal brown and gold design with an original seal. Similar to an e-court services portal or case management system.">
+  <meta name="description" content="Nyaya Samvad: one official and secure channel for judges, advocates, litigants and the court registry, with factual tracking of every stage of a case. Prototype.">
+  <meta name="theme-color" content="#34271a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/600.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <div class="topbar">
+    <div class="container">
+      <span class="proto"><b>PROTOTYPE</b><span id="topbar-mode">Prototype</span></span>
+      <div class="tools" role="group" aria-label="Accessibility">
+        <span>Text size</span>
+        <button data-action="text-size" data-size="text-sm" aria-label="Smaller text">A&minus;</button>
+        <button data-action="text-size" data-size="" aria-label="Default text size">A</button>
+        <button data-action="text-size" data-size="text-lg" aria-label="Larger text">A+</button>
+        <button data-action="contrast" aria-pressed="false">High contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a class="brand" href="#/" aria-label="Nyaya Samvad home">
+        <span id="brand-slot"></span>
+        <span class="names"><span class="en">Nyaya Samvad</span><span class="hi">न्याय संवाद</span><span class="sub">Unified Case Communication Platform</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/">Home</a>
+        <a href="#/stages">Stages of a case</a>
+        <a href="#/status">Case status</a>
+        <a href="#/announcements">Announcements</a>
+        <a href="#/about">About</a>
+      </nav>
+      <button class="btn btn-ghost btn-sm menu-toggle" data-action="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <a class="brand" href="#/"><span id="footer-seal" style="width:52px;height:52px;display:block"></span><span class="names"><span class="en">Nyaya Samvad</span><span class="sub">Unified Case Communication Platform</span></span></a>
+          <p style="margin-top:14px;max-width:420px">One official and secure channel for every stakeholder in a case, built to complement the existing eCourts services.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul><li><a href="#/stages">Stages of a case</a></li><li><a href="#/status">Case status (CNR)</a></li><li><a href="#/announcements">Announcements</a></li><li><a href="#/about">About and safeguards</a></li><li><a href="#/login">Login</a></li></ul>
+        </div>
+        <div>
+          <h4>Official sources</h4>
+          <ul>
+            <li><a href="https://njdg.ecourts.gov.in" target="_blank" rel="noopener">National Judicial Data Grid</a></li>
+            <li><a href="https://ecourts.gov.in" target="_blank" rel="noopener">eCourts Services</a></li>
+            <li><a href="https://doj.gov.in" target="_blank" rel="noopener">Department of Justice</a></li>
+            <li><a href="https://pib.gov.in" target="_blank" rel="noopener">Press Information Bureau</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <span>Prototype built for demonstration. Not an official website of the Government of India or of any court. All cases, names and orders shown are fictional sample data.</span>
+        <span>Hosted on AWS, Asia Pacific (Mumbai)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
